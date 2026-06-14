@@ -1,0 +1,33 @@
+Step 1 — Extract
+
+Extract smart_hospital.zip to a simple path like:
+
+
+
+Step 2 — First time setup
+
+cmdcd C:\Projects\hospital
+setup.bat
+Creates venv and installs all Python packages. Takes 5-10 minutes.
+
+Step 3 — Start the system (3 CMD windows)
+Window 1 — Backend:
+
+cmdcd C:\Projects\hospital
+call venv\Scripts\activate
+python run.py
+Wait for: Application startup complete
+Test at: http://localhost:8000/docs
+
+Window 2 — Dashboard:
+
+cmdcd C:\Projects\hospital
+call venv\Scripts\activate
+streamlit run dashboard/app.py
+Open: http://localhost:8501
+
+Window 3 — AI Detection (choose one):
+
+cmdpython main.py --mock --no-backend          ← fake data, no camera
+python main.py --no-backend                 ← live webcam
+python main.py --video --no-backend         ← your video file
